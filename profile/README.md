@@ -18,12 +18,12 @@ We build the terminal stack bottom-up — input bytes, text, layout, the screen,
 
 | Repository | What it is | Status |
 |---|---|---|
-| [`glyph`](https://github.com/argon-oss/glyph) | A terminal UI engine for React on a single runtime: `react` + `react-reconciler`. Own ANSI/VT parser, grapheme-aware text engine, flex layout, cell-grid screen, patch diffing, frame serialization and input decoding. | Early — engine layers built and reviewed; `input`, components, hooks and session in progress |
+| [`glyph`](https://github.com/argon-oss/glyph) | A terminal UI engine for React on a single runtime: `react` + `react-reconciler`. Own ANSI/VT parser, grapheme-aware text engine, flex layout, cell-grid screen, DOM → screen paint, patch diffing, frame serialization and input decoding. | In progress — engine layers and input parsers built and tested; input dispatcher, components, hooks and session next |
 | [`argon-cdn`](https://github.com/argon-oss/argon-cdn) | Brand assets served through jsDelivr (pinned `@v2` tag) and GitHub Pages — one source of truth for every Argon OSS site. | Stable |
 | [`argon-oss.github.io`](https://github.com/argon-oss/argon-oss.github.io) | The organization landing page, published directly from `main` by GitHub Pages. | Live |
 | [`.github`](https://github.com/argon-oss/.github) | This profile README and the organization-wide community health files. | — |
 
-More projects — agent CLIs and other terminal tools built on `glyph` — are planned under the same organization.
+More projects — agent CLIs (starting with `nephrite`) and other terminal tools built on `glyph` — are planned under the same organization.
 
 ## How we build
 
