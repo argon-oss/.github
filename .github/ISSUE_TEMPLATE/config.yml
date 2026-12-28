@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/argon-oss/glyph/discussions
+    about: Ask usage questions and discuss ideas for glyph.
+  - name: Security vulnerability
+    url: https://github.com/argon-oss/.github/blob/main/SECURITY.md
+    about: Report security problems privately, never in a public issue.
+  - name: Website
+    url: https://argon-oss.github.io/
+    about: Organization landing page and project index.

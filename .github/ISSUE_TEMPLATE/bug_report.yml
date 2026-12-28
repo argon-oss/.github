@@ -1,0 +1,53 @@
+name: Bug report
+description: Something behaves incorrectly.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here — use private vulnerability reporting, see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: The commit hash, tag or package version you are running.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, OS, terminal (and multiplexer, if any).
+      placeholder: Node 22.x, macOS 15, iTerm2 3.6
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, with the actual output or error.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Smallest code or input bytes that trigger the problem.
+      render: tsx
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
