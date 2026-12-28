@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png" width="88" height="88" alt="Argon OSS">
+  <img src="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v2/avatar/avatar-dark.png" width="88" height="88" alt="Argon OSS">
   <h1>Argon OSS</h1>
   <p><strong>Open-source tools for terminal interfaces.</strong></p>
   <p>
@@ -19,7 +19,7 @@ We build the terminal stack bottom-up — input bytes, text, layout, the screen,
 | Repository | What it is | Status |
 |---|---|---|
 | [`glyph`](https://github.com/argon-oss/glyph) | A terminal UI engine for React on a single runtime: `react` + `react-reconciler`. Own ANSI/VT parser, grapheme-aware text engine, flex layout, cell-grid screen, patch diffing, frame serialization and input decoding. | Early — engine layers built and reviewed; `input`, components, hooks and session in progress |
-| [`argon-cdn`](https://github.com/argon-oss/argon-cdn) | Brand assets served through jsDelivr (pinned `@v1` tag) and GitHub Pages — one source of truth for every Argon OSS site. | Stable |
+| [`argon-cdn`](https://github.com/argon-oss/argon-cdn) | Brand assets served through jsDelivr (pinned `@v2` tag) and GitHub Pages — one source of truth for every Argon OSS site. | Stable |
 | [`argon-oss.github.io`](https://github.com/argon-oss/argon-oss.github.io) | The organization landing page, published directly from `main` by GitHub Pages. | Live |
 | [`.github`](https://github.com/argon-oss/.github) | This profile README and the organization-wide community health files. | — |
 
@@ -43,7 +43,7 @@ More projects — agent CLIs and other terminal tools built on `glyph` — are p
 ## Brand assets
 
 The dark avatar is served from [`argon-cdn`](https://github.com/argon-oss/argon-cdn) via jsDelivr:
-`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png` (a light variant, `avatar-light.png`, is kept for surfaces with a light theme). Our sites are dark-only, so they always use the dark variant.
+`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v2/avatar/avatar-dark.png` (a light variant, `avatar-light.png`, is kept for surfaces with a light theme). Our sites are dark-only, so they always use the dark variant.
 
 ---
 
