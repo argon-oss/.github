@@ -18,16 +18,24 @@ We build the terminal stack bottom-up — input bytes, text, layout, the screen,
 
 | Repository | What it is | Status |
 |---|---|---|
-| [`glyph`](https://github.com/argon-oss/glyph) | A terminal UI engine for React on a single runtime: `react` + `react-reconciler`. Own ANSI/VT parser, grapheme-aware text engine, flex layout, cell-grid screen, DOM → screen paint, patch diffing, frame serialization and input decoding. | In progress — engine layers and input parsers built and tested; input dispatcher, components, hooks and session next |
+| [`glyph`](https://github.com/argon-oss/glyph) | A terminal UI engine for React on a single runtime: `react` + `react-reconciler`. Own ANSI/VT parser, grapheme-aware text engine with full UAX #9 bidi (Unicode 18.0.0 conformance), flex layout, cell-grid screen, DOM → screen paint, patch diffing, frame serialization and input dispatcher. | In progress — engine layers, bidi and input dispatcher built and tested; event handler props, components, hooks and session next |
+| [`garnet`](https://github.com/argon-oss/garnet) | Agent workflow router: a single Go binary (standard library only) over a git-backed JSON task store. Claims are locks with leases; every state change is an audit commit; routing maps task shape to agent, model and budget. | MVP in progress — core task lifecycle commands implemented; `gate`, `worktree` and optional MCP later |
 | [`argon-cdn`](https://github.com/argon-oss/argon-cdn) | Brand assets served through jsDelivr (pinned `@v2` tag) and GitHub Pages — one source of truth for every Argon OSS site. | Stable |
 | [`argon-oss.github.io`](https://github.com/argon-oss/argon-oss.github.io) | The organization landing page, published directly from `main` by GitHub Pages. | Live |
 | [`.github`](https://github.com/argon-oss/.github) | This profile README and the organization-wide community health files. | — |
 
-More projects — agent CLIs (starting with `nephrite`) and other terminal tools built on `glyph` — are planned under the same organization.
+Planned or internal:
+
+| Repository | What it is | Status |
+|---|---|---|
+| `nephrite` | The agent CLI: an interactive coding agent built on `glyph`, integrated with `garnet` through its machine-readable `--json` contract. | Planned |
+| `hq` | Private internal task store (JSON data only: tasks, ideas, routing policy, project gates) operated by `garnet`. | Private, in use |
+| `spinel` | Standalone dependency-free contract linter, a future `garnet` gate. | Private placeholder |
+| `scratchpad` | Private notes and research. | Private |
 
 ## How we build
 
-- **One runtime.** `glyph` runs on `react` and `react-reconciler` (plus its transitive `scheduler`) and nothing else at runtime: no `chalk`, no `wrap-ansi`, no `bidi-js`, no Yoga.
+- **One runtime.** `glyph` runs on `react` and `react-reconciler` (plus its transitive `scheduler`) and nothing else at runtime: no `chalk`, no `wrap-ansi`, no `bidi-js`, no Yoga. `garnet` is Go with the standard library only — `go.mod` has no requirements.
 - **Clean-room.** Behaviour is written as invariants and proven by tests against terminal semantics, not copied from another implementation.
 - **Synchronous frames.** A terminal frame is committed in the tick it is produced; Suspense and transitions are admitted synchronously rather than shown half-built.
 - **Reproducible supply chain.** Exact-pinned, registry-only, integrity-hashed, install-script-free dependencies, checked by `npm run audit:deps` in CI.
